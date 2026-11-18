@@ -51,14 +51,19 @@ vector<vector<int>> Gerador::criarLab(int linhas, int colunas){
                 lab[i][j] = 1;
             }
             else{
-                lab[i][j] = 0;
-                //lab[i][j] = rand() % 2;
+                int aux = std::rand() % 11;
+                if(aux < 3){ 
+                    lab[i][j] = 1;
+                }
+                else{ 
+                    lab[i][j] = 0;
+                }
             }
         }
     }
 
-    set_position_start(int(rand() % (linhas-2)));
-    set_position_final(int(rand() % (linhas-2)));
+    set_position_start(1 + rand() % (linhas-2));
+    set_position_final(1 + rand() % (linhas-2));
     cout<< get_position_final() << endl;
     lab[get_position_start()][0] = 5;
     lab[get_position_final()][int(colunas-1)] = 2;

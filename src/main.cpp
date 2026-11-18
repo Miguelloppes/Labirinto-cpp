@@ -14,13 +14,17 @@ int main(){
     Resolver resolver;
     vector<vector<int>> lab = gerador.criarLab(LINHAS, COLUNAS);
     resolver.set_operador_position({gerador.get_position_start(), 0});
-    vector<int> operador = resolver.get_operador_position();
-    while ((operador[0] !=  gerador.get_position_final()) || (operador[1] != (COLUNAS - 1))){
-        operador = resolver.get_operador_position();
-        gerador.printLab(lab, operador);
-        lab = resolver.resolveLab(lab);
+    vector<int> fim = {gerador.get_position_final(), COLUNAS - 1};
+
+    while (resolver.get_operador_position() != fim){
+        gerador.printLab(lab, resolver.get_operador_position());
+        if (!resolver.passo(lab)){
+            cout << "Sem saida :(" << endl;
+            return 1;
+        }
         sleep(1);
     }
+    gerador.printLab(lab, resolver.get_operador_position());
     cout << "Chego" << endl;
     return 0;
 }
