@@ -52,7 +52,7 @@ vector<vector<int>> Gerador::criarLab(int linhas, int colunas){
             }
             else{
                 int aux = std::rand() % 11;
-                if(aux < 3){ 
+                if(aux < 5){ 
                     lab[i][j] = 1;
                 }
                 else{ 
@@ -64,9 +64,34 @@ vector<vector<int>> Gerador::criarLab(int linhas, int colunas){
 
     set_position_start(1 + rand() % (linhas-2));
     set_position_final(1 + rand() % (linhas-2));
+
     cout<< get_position_final() << endl;
     lab[get_position_start()][0] = 5;
     lab[get_position_final()][int(colunas-1)] = 2;
+
+    int i = get_position_start();
+    int j = 1;
+    int alvo = get_position_final();
+    while (j < colunas - 1){
+        lab[i][j] = 0;
+        int r = rand() % 3;
+        if (r == 0 && i != alvo){          // anda uma linha na direcao da chegada
+            i += (alvo > i) ? 1 : -1;
+        }
+        else if (r == 1 && i > 1 && i < linhas - 2){  // desvio aleatorio pra cima/baixo
+            i += (rand() % 2) ? 1 : -1;
+        }
+        else{
+            j++;                            // anda pra direita
+        }
+    }
+    // ultima coluna interna: desce/sobe ate a linha da chegada
+    while (i != alvo){
+        lab[i][colunas - 2] = 0;
+        i += (alvo > i) ? 1 : -1;
+    }
+    lab[i][colunas - 2] = 0;
+
 
     return lab;
 }
